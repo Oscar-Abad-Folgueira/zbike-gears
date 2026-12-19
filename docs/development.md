@@ -36,4 +36,4 @@ GitHub Actions runs the same script on pushes to main, version tags, pull reques
 
 Run `xcrun swift scripts/social.swift` from the repository root to regenerate [the social preview](images/social-preview.jpg) from the app icon and ride screenshot. After the repository becomes public, choose **Settings → General → Social preview → Edit → Upload an image** and select that file. [GitHub documents the visibility requirements](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview).
 
-The download buttons lead to Releases so the same link works across versions. Visitors will see the ZIP once a release is published.
+Update the download buttons in both README files to point to the verified ZIP for each public release.

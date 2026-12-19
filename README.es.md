@@ -8,9 +8,9 @@
 
 **Indicador flotante de marchas para la Zycle ZBike 2.0 en macOS.**
 
-[![macOS](https://img.shields.io/badge/Descargar_para_macOS-Universal-117661?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/Oscar-Abad-Folgueira/zbike-gears/releases)
+[![macOS](https://img.shields.io/badge/Descargar_para_macOS-Universal-117661?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/Oscar-Abad-Folgueira/zbike-gears/releases/download/v0.2.1/ZBike-Gears-0.2.1-macOS-universal.zip)
 
-[Instrucciones de instalación](#instalación)
+[Instrucciones de instalación](#instalación) · [Proyecto](https://oscarabadfolgueira.com/labs/zbike-gears/) · [Cómo leí la marcha por Bluetooth](https://oscarabadfolgueira.com/archivo-tecnico/marchas-zbike-zwift-bluetooth/)
 
 ![Indicador en 4 durante una ruta en Zwift en macOS](docs/images/zwift.jpg)
 

@@ -8,9 +8,9 @@
 
 **A floating gear indicator for the Zycle ZBike 2.0 on macOS.**
 
-[![macOS](https://img.shields.io/badge/Download_for_macOS-Universal-117661?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/Oscar-Abad-Folgueira/zbike-gears/releases)
+[![macOS](https://img.shields.io/badge/Download_for_macOS-Universal-117661?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/Oscar-Abad-Folgueira/zbike-gears/releases/download/v0.2.1/ZBike-Gears-0.2.1-macOS-universal.zip)
 
-[Installation instructions](#install)
+[Installation instructions](#install) · [Project page](https://oscarabadfolgueira.com/labs/zbike-gears/) · [Bluetooth test notes in Spanish](https://oscarabadfolgueira.com/archivo-tecnico/marchas-zbike-zwift-bluetooth/)
 
 ![Gear 4 displayed over a Zwift ride on macOS](docs/images/zwift.jpg)
 
