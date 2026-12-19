@@ -70,6 +70,37 @@ final class Overlay: NSView {
     }
 }
 
+// A monochrome chainring keeps both arrows legible in light and dark menu bars.
+func menuBarIcon() -> NSImage {
+    let image = NSImage(size: NSSize(width: 20, height: 20), flipped: false) { rect in
+        guard let ctx = NSGraphicsContext.current?.cgContext else { return false }
+        ctx.saveGState()
+        defer { ctx.restoreGState() }
+        ctx.translateBy(x: rect.midX, y: rect.midY)
+        NSColor.black.set()
+        let rim = NSBezierPath(ovalIn: NSRect(x: -7.5, y: -7.5, width: 15, height: 15))
+        rim.lineWidth = 1.8
+        rim.stroke()
+        for _ in 0..<12 {
+            NSBezierPath(roundedRect: NSRect(x: -1.15, y: 7.6, width: 2.3, height: 2),
+                         xRadius: 0.45, yRadius: 0.45).fill()
+            ctx.rotate(by: .pi / 6)
+        }
+        for sign: CGFloat in [-1, 1] {
+            let arrow = NSBezierPath()
+            arrow.move(to: NSPoint(x: -3.8, y: sign))
+            arrow.line(to: NSPoint(x: 0, y: 5 * sign))
+            arrow.line(to: NSPoint(x: 3.8, y: sign))
+            arrow.close()
+            arrow.fill()
+        }
+        return true
+    }
+    image.isTemplate = true
+    image.accessibilityDescription = "ZBike Gears"
+    return image
+}
+
 final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMenuDelegate {
     let bike = Bike()
     let overlay = Overlay()
@@ -90,7 +121,8 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMenuDelega
         panel.delegate = self
         let menu = NSMenu()
         menu.delegate = self
-        item.button?.title = "ZB"
+        item.button?.image = menuBarIcon()
+        item.button?.setAccessibilityLabel("ZBike Gears")
         item.button?.toolTip = "ZBike Gears · Zycle ZBike 2.0"
         menuNeedsUpdate(menu)
         item.menu = menu
@@ -102,6 +134,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMenuDelega
             if preview { overlay.display(nil, "Preview") }
             menuNeedsUpdate(menu)
             precondition((menu.item(withTitle: "Connect to Bike") != nil) == preview)
+            precondition(item.button?.image?.isTemplate == true)
             precondition(menu.item(withTitle: "Launch at Login") != nil)
             precondition(menu.item(withTitle: "Quit ZBike Gears") != nil)
             panel.display()

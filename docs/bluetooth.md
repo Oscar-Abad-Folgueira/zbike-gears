@@ -24,3 +24,5 @@ Offsets start at zero. The decoder rejects unexpected lengths and format bytes. 
 - The rider reported normal Zwift operation during the simultaneous connection test. The tests did not establish the maximum index, separate chainring and sprocket fields, or official gear labels.
 
 The app displays the received value by default. **Start at 1 (+1)** changes only the label. It never writes to the bike.
+
+A later ride also produced frames with byte 13 equal to `0x02`. The meaning of byte 12 in those frames is unverified. The reader rejects them and excludes them from the observed gear range.

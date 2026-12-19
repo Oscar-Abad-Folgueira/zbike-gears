@@ -10,7 +10,7 @@ title: "[Compatibility] "
 - ZBike Gears version
 - Cycling app, ride mode and window or full screen
 - Connection method
-- Status displayed in the ZB menu
+- Status displayed in the ZBike Gears menu
 - What happened when you shifted up and back down?
 - Did the cycling app keep receiving data?
 

@@ -31,3 +31,9 @@ GitHub Actions runs the same script on pushes to main, version tags, pull reques
 2. Extract the ZIP and run the checks above against that copy. Verify the checksum with `shasum -a 256 -c <archive>.sha256`.
 3. Test Launch at Login on an installed copy in Applications. Confirm it starts after signing in, then disable it. Document any untested architecture and signing limits.
 4. Attach the ZIP and checksum to a draft release. Review it before publishing. Keep private recordings and signing material out of Git.
+
+## Repository presentation
+
+Run `xcrun swift scripts/social.swift` from the repository root to regenerate [the social preview](images/social-preview.jpg) from the app icon and ride screenshot. After the repository becomes public, choose **Settings → General → Social preview → Edit → Upload an image** and select that file. [GitHub documents the visibility requirements](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview).
+
+The download buttons lead to Releases so the same link works across versions. Visitors will see the ZIP once a release is published.

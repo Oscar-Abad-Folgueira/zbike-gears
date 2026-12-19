@@ -4,9 +4,13 @@
 
 <img src="docs/images/icon.png" width="92" align="right" alt="ZBike Gears">
 
-![macOS 13+](https://img.shields.io/badge/macOS-13%2B-222831) ![Swift](https://img.shields.io/badge/Swift-F05138) ![Bluetooth LE](https://img.shields.io/badge/Bluetooth-LE-1677CB) [![MIT](https://img.shields.io/badge/License-MIT-18795A)](LICENSE) [![0.2.0](https://img.shields.io/badge/Version-0.2.0-315478)](CHANGELOG.md)
+![macOS 13+](https://img.shields.io/badge/macOS-13%2B-222831) ![Swift](https://img.shields.io/badge/Swift-F05138) ![Bluetooth LE](https://img.shields.io/badge/Bluetooth-LE-1677CB) [![MIT](https://img.shields.io/badge/License-MIT-18795A)](LICENSE) [![0.2.1](https://img.shields.io/badge/Version-0.2.1-315478)](CHANGELOG.md)
 
 **Indicador flotante de marchas para la Zycle ZBike 2.0 en macOS.**
+
+[![macOS](https://img.shields.io/badge/Descargar_para_macOS-Universal-117661?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/Oscar-Abad-Folgueira/zbike-gears/releases)
+
+[Instrucciones de instalación](#instalación)
 
 ![Indicador en 4 durante una ruta en Zwift en macOS](docs/images/zwift.jpg)
 
@@ -57,11 +61,11 @@ Queda por comprobar el funcionamiento con otros modelos, versiones de firmware, 
 <details>
 <summary>Comprobación opcional de la integridad del ZIP</summary>
 
-Descarga también el archivo `.zip.sha256` de la misma versión. Si ambos archivos están en Descargas, abre Terminal y ejecuta estos comandos para la versión 0.2.0. Cambia el número si usas otra versión.
+Descarga también el archivo `.zip.sha256` de la misma versión. Si ambos archivos están en Descargas, abre Terminal y ejecuta estos comandos para la versión 0.2.1. Cambia el número si usas otra versión.
 
 ```sh
 cd ~/Downloads
-shasum -a 256 -c ZBike-Gears-0.2.0-macOS-universal.zip.sha256
+shasum -a 256 -c ZBike-Gears-0.2.1-macOS-universal.zip.sha256
 ```
 
 El resultado debe indicar `OK`. Si falla, descarta la descarga y revisa la versión antes de volver a intentarlo. Esta comprobación confirma que el ZIP coincide con la suma publicada. No certifica la identidad del desarrollador.
@@ -82,17 +86,17 @@ Si macOS indica que la aplicación está dañada o ha detectado software malicio
 
 ### Primera ruta
 
-1. Concede acceso a Bluetooth cuando macOS lo solicite. Busca **ZB** en la barra de menús y el panel flotante cerca de la esquina inferior izquierda. La aplicación no tiene icono en el Dock.
+1. Concede acceso a Bluetooth cuando macOS lo solicite. Busca **el icono de plato con dos flechas** en la barra de menús y el panel flotante cerca de la esquina inferior izquierda. La aplicación no tiene icono en el Dock.
 2. Conecta la bicicleta directamente a Zwift por Bluetooth en ese Mac. Inicia una ruta libre y pedalea. ZBike Gears busca automáticamente la bicicleta conectada.
 3. Sube una marcha, espera unos segundos y vuelve a bajarla. Comprueba que el número vuelve al valor inicial y que Zwift sigue recibiendo datos.
 
-**Si Zwift pierde la conexión o la resistencia cambia de forma inesperada, selecciona de inmediato ZB → Quit ZBike Gears.** Ocultar el panel mantiene activa la conexión Bluetooth.
+**Si Zwift pierde la conexión o la resistencia cambia de forma inesperada, selecciona de inmediato ZBike Gears → Quit ZBike Gears.** Ocultar el panel mantiene activa la conexión Bluetooth.
 
 ## Menú y ajustes
 
-<img src="docs/images/menu.png" width="234" alt="Menú ZB en vista previa con opciones de conexión, posición, tamaño y opacidad">
+<img src="docs/images/menu.png" width="234" alt="Menú de ZBike Gears en vista previa con opciones de conexión, posición, tamaño y opacidad">
 
-Pulsa **ZB** para ver el estado de la conexión. La captura muestra el modo de vista previa. La interfaz está en inglés y la tabla conserva los nombres que verás en el Mac.
+Pulsa **el icono de plato con dos flechas** para ver el estado de la conexión. La captura muestra el modo de vista previa. La interfaz está en inglés y la tabla conserva los nombres que verás en el Mac.
 
 | Opción | Función |
 |---|---|
@@ -123,7 +127,7 @@ El Mac recuerda la posición, el bloqueo, la numeración, el aspecto y el tamañ
 
 | Mensaje o problema | Qué hacer |
 |---|---|
-| NO DATA | Consulta el estado en ZB y pedalea en una ruta libre. El indicador borra el valor tras unos 8–11 segundos sin datos recientes. |
+| NO DATA | Consulta el estado en el menú de ZBike Gears y pedalea en una ruta libre. El indicador borra el valor tras unos 8–11 segundos sin datos recientes. |
 | Waiting for ZycleBike2 | Comprueba que Zwift se conecta directamente por Bluetooth a la bicicleta en este Mac. |
 | Bluetooth permission required | Revisa Ajustes del Sistema → Privacidad y seguridad → Bluetooth y vuelve a abrir la aplicación. |
 | Disconnected | Reconecta la bicicleta en Zwift. Cierra ZBike Gears y ábrela de nuevo. |
@@ -155,9 +159,13 @@ open "dist/ZBike Gears.app" --args --preview
 
 Consulta la [guía de pruebas y empaquetado en inglés](docs/development.md) para verificar la compilación o preparar una versión.
 
+## Proyectos relacionados
+
+[KickrGears](https://github.com/booxdk/KickrGears), un indicador de marchas para la Wahoo KICKR BIKE en macOS, me inspiró a crear una herramienta similar para mi Zycle ZBike 2.0.
+
 ## Ayuda y licencia
 
-Al [comunicar una incidencia](https://github.com/Oscar-Abad-Folgueira/zbike-gears/issues), indica la versión de macOS, el firmware de la bici, el modo de entrenamiento, el tipo de conexión y el estado que muestra ZB. Elimina los datos de cuenta y los identificadores de dispositivos de las imágenes. Mantén privadas las capturas de tráfico Bluetooth.
+Al [comunicar una incidencia](https://github.com/Oscar-Abad-Folgueira/zbike-gears/issues), indica la versión de macOS, el firmware de la bici, el modo de entrenamiento, el tipo de conexión y el estado que muestra ZBike Gears. Elimina los datos de cuenta y los identificadores de dispositivos de las imágenes. Mantén privadas las capturas de tráfico Bluetooth.
 
 [Licencia MIT](LICENSE). Proyecto independiente de Oscar Abad Folgueira, sin afiliación con Zycle ni Zwift.
 

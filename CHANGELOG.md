@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 — Unreleased
+
+- Replace the ZB menu bar text with a monochrome chainring and two shift arrows.
+- Add a download button, a repository social card and a link to KickrGears in both guides.
+
 ## 0.2.0 — Unreleased
 
 - Build one macOS application for Apple silicon and Intel. Intel hardware testing is still pending.
