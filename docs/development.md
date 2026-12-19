@@ -19,22 +19,15 @@ For a local diagnostic recording, run the following command. Each JSONL row shou
 
 Keep recordings outside the repository. For a live smoke test, follow the [installation checklist](../README.md#install). Check both shift directions, automatic arrow dismissal, panel visibility and click-through in your riding app.
 
+## Universal builds
+
+Run `sh scripts/package.sh` to compile arm64 and x86_64, combine them with lipo, embed the icon, sign locally and generate a ZIP and SHA-256 file under `dist/<version>/`. The app in that directory is separate from the development build.
+
+GitHub Actions runs the same script on pushes to main, version tags, pull requests and manual runs. Download the artifact from the run summary. Publishing is manual.
+
 ## Release checklist
 
-1. Verify the app version in Info.plist and build from a clean checkout of the intended commit.
-2. Run the checks above. Confirm the architecture and generate a ZIP with its checksum.
-
-```sh
-version=$(plutil -extract CFBundleShortVersionString raw Info.plist)
-cd dist
-archive="ZBike-Gears-${version}-macOS-$(uname -m).zip"
-codesign --verify --strict "ZBike Gears.app"
-file "ZBike Gears.app/Contents/MacOS/ZBikeGears"
-ditto -c -k --keepParent "ZBike Gears.app" "$archive"
-unzip -tq "$archive"
-shasum -a 256 "$archive" > "$archive.sha256"
-shasum -a 256 -c "$archive.sha256"
-```
-
-3. Attach the ZIP and checksum to a GitHub release for the matching commit. Keep the release in draft until reviewed. State the minimum OS, CPU architecture, signing status and known limitations.
-4. Keep compiled apps, distribution archives, private identifiers and raw recordings out of Git.
+1. Confirm the version in Info.plist and CHANGELOG.md. Build from the intended commit.
+2. Extract the ZIP and run the checks above against that copy. Verify the checksum with `shasum -a 256 -c <archive>.sha256`.
+3. Test Launch at Login on an installed copy in Applications. Confirm it starts after signing in, then disable it. Document any untested architecture and signing limits.
+4. Attach the ZIP and checksum to a draft release. Review it before publishing. Keep private recordings and signing material out of Git.

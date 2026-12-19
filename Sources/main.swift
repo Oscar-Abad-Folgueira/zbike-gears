@@ -1,4 +1,5 @@
 import AppKit
+import ServiceManagement
 
 let prefs = UserDefaults.standard
 prefs.register(defaults: ["size": 1.0, "opacity": 0.80])
@@ -101,6 +102,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMenuDelega
             if preview { overlay.display(nil, "Preview") }
             menuNeedsUpdate(menu)
             precondition((menu.item(withTitle: "Connect to Bike") != nil) == preview)
+            precondition(menu.item(withTitle: "Launch at Login") != nil)
             precondition(menu.item(withTitle: "Quit ZBike Gears") != nil)
             panel.display()
             print("Panel", panel.frame, "menu items", menu.items.count)
@@ -162,6 +164,11 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMenuDelega
             }
         }
         menu.addItem(.separator())
+        let login = SMAppService.mainApp.status
+        add("Launch at Login", "login", login == .enabled)
+        if login == .requiresApproval {
+            add("Approve in System Settings…", "approval")
+        }
         add("Quit ZBike Gears", "quit")
     }
 
@@ -173,6 +180,25 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMenuDelega
             preview = false
             overlay.display(nil, "Waiting for Bluetooth")
             bike.start()
+        case "approval": SMAppService.openSystemSettingsLoginItems()
+        case "login":
+            let service = SMAppService.mainApp
+            do {
+                switch service.status {
+                case .enabled: try service.unregister()
+                case .requiresApproval: SMAppService.openSystemSettingsLoginItems()
+                default:
+                    try service.register()
+                    if service.status == .requiresApproval {
+                        SMAppService.openSystemSettingsLoginItems()
+                    }
+                }
+            } catch {
+                let alert = NSAlert(error: error)
+                alert.messageText = "Could not change Launch at Login"
+                alert.informativeText = error.localizedDescription + " Try moving ZBike Gears to Applications and reopening it."
+                alert.runModal()
+            }
         case "quit": NSApp.terminate(nil)
         case "visible":
             visible.toggle()

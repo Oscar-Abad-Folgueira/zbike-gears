@@ -2,13 +2,23 @@
 
 [English](README.md) · **Español**
 
+<img src="docs/images/icon.png" width="92" align="right" alt="ZBike Gears">
+
+![macOS 13+](https://img.shields.io/badge/macOS-13%2B-222831) ![Swift](https://img.shields.io/badge/Swift-F05138) ![Bluetooth LE](https://img.shields.io/badge/Bluetooth-LE-1677CB) [![MIT](https://img.shields.io/badge/License-MIT-18795A)](LICENSE) [![0.2.0](https://img.shields.io/badge/Version-0.2.0-315478)](CHANGELOG.md)
+
 **Indicador flotante de marchas para la Zycle ZBike 2.0 en macOS.**
 
-## ¿Para qué sirve?
+![Indicador en 4 durante una ruta en Zwift en macOS](docs/images/zwift.jpg)
+
+## Por qué creé ZBike Gears
 
 Creé ZBike Gears para saber en qué marcha iba sin salir de la ruta de Zwift ni contar las pulsaciones de los botones. La aplicación lee la marcha directamente de la bicicleta por Bluetooth y la muestra en un pequeño panel sobre Zwift. Sigues cambiando con los botones originales del manillar y Zwift mantiene el control de la resistencia.
 
 Al subir de marcha aparece un triángulo verde ▲ y al bajar, uno naranja ▼. Ambos desaparecen a los dos segundos. Arrastra el panel junto a los datos de la ruta y bloquea su posición para que los clics pasen a Zwift.
+
+<img src="docs/images/shifts.gif" width="154" alt="0 → 1 → 2 → 3 → 2 → 1 → 0">
+
+La captura muestra una sesión real. El GIF reproduce a cámara rápida los cambios registrados en las pruebas.
 
 | Subida | Bajada | Solo número ▲ | Solo número ▼ |
 |:---:|:---:|:---:|:---:|
@@ -22,9 +32,17 @@ He probado ZBike Gears en una **ruta libre de Zwift** con mi **Zycle ZBike 2.0**
 
 Para comprobar la lectura por Bluetooth, subí tres marchas de una en una, volví a bajarlas y repetí la secuencia. Los 12 cambios coincidieron con los valores registrados y Zwift siguió mostrando la potencia y la cadencia. Entre todas las pruebas verifiqué los índices del 0 al 4. Me queda por comprobar el rango completo de marchas y el funcionamiento con otros simuladores.
 
+### Configuraciones probadas
+
+| Mac | Bicicleta | Aplicación | Resultado |
+|---|---|---|---|
+| M1 Pro · macOS 15.6.1 | ZBike 2.0 · 4.01 | Zwift · BLE directo | Lectura e indicador en pantalla comprobados |
+
+[Comparte tu configuración o solicita compatibilidad con otra bicicleta](https://github.com/Oscar-Abad-Folgueira/zbike-gears/issues/new?template=compatibility.md)
+
 ## Antes de instalar
 
-- **Mac con macOS 13 o posterior.** El ZIP requiere un Mac con chip de Apple de la serie M.
+- **Mac con macOS 13 o posterior.** La versión universal incluye Apple Silicon e Intel. Falta probarla en un Mac Intel.
 - **Zycle ZBike 2.0** con el nombre Bluetooth `ZycleBike2`.
 - **Conexión Bluetooth LE directa** entre la bicicleta y el mismo Mac que ejecuta Zwift.
 
@@ -32,18 +50,18 @@ Queda por comprobar el funcionamiento con otros modelos, versiones de firmware, 
 
 ## Instalación
 
-1. Abre el **menú Apple → Acerca de este Mac** y comprueba el chip. Si tienes un Mac Intel, puedes probar a [compilar desde el código fuente](#compilar-desde-el-código-fuente). No hemos probado esa configuración.
-2. En [Releases](https://github.com/Oscar-Abad-Folgueira/zbike-gears/releases), busca la sección **Assets** y descarga el archivo terminado en `-macOS-arm64.zip`. Los archivos **Source code** requieren compilación. Si aún no hay una versión publicada, sigue las instrucciones para [compilar desde el código fuente](#compilar-desde-el-código-fuente).
+1. Comprueba tu versión de macOS en **menú Apple → Acerca de este Mac**. Usa el ZIP universal para la versión 0.2.0 o posterior. Las versiones anteriores marcadas como arm64 requieren un chip de Apple.
+2. En [Releases](https://github.com/Oscar-Abad-Folgueira/zbike-gears/releases), busca la sección **Assets** y descarga el archivo terminado en `-macOS-universal.zip`. Los archivos **Source code** requieren compilación. Si aún no hay una versión publicada, sigue las instrucciones para [compilar desde el código fuente](#compilar-desde-el-código-fuente).
 3. Haz doble clic en el ZIP desde Finder y arrastra **ZBike Gears.app** a **Aplicaciones**.
 
 <details>
 <summary>Comprobación opcional de la integridad del ZIP</summary>
 
-Descarga también el archivo `.zip.sha256` de la misma versión. Si ambos archivos están en Descargas, abre Terminal y ejecuta estos comandos para la versión 0.1.1. Cambia el número si usas otra versión.
+Descarga también el archivo `.zip.sha256` de la misma versión. Si ambos archivos están en Descargas, abre Terminal y ejecuta estos comandos para la versión 0.2.0. Cambia el número si usas otra versión.
 
 ```sh
 cd ~/Downloads
-shasum -a 256 -c ZBike-Gears-0.1.1-macOS-arm64.zip.sha256
+shasum -a 256 -c ZBike-Gears-0.2.0-macOS-universal.zip.sha256
 ```
 
 El resultado debe indicar `OK`. Si falla, descarta la descarga y revisa la versión antes de volver a intentarlo. Esta comprobación confirma que el ZIP coincide con la suma publicada. No certifica la identidad del desarrollador.
@@ -86,9 +104,20 @@ Pulsa **ZB** para ver el estado de la conexión. La captura muestra el modo de v
 | Start at 1 (+1) | Suma uno al índice mostrado para que la posición más baja aparezca como 1. |
 | Size | Permite elegir un tamaño del 75 %, 100 % o 150 %. |
 | Background | Ajusta la opacidad al 50 %, 80 % o 100 %. Desactiva Number Only para ver esta opción. |
+| Launch at Login | Abre la app al iniciar sesión. Desactivado por defecto. Mueve la app a Aplicaciones antes de activarlo. Si requiere autorización, pulsa Approve in System Settings. |
 | Quit ZBike Gears | Finaliza la conexión local y cierra la aplicación. |
 
-El Mac recuerda la posición, el bloqueo, la numeración, el aspecto y el tamaño. Para desinstalar la aplicación, ciérrala y arrástrala a la Papelera.
+El Mac recuerda la posición, el bloqueo, la numeración, el aspecto y el tamaño. Para desinstalar la aplicación, desactiva Launch at Login, ciérrala y arrástrala a la Papelera.
+
+## Preguntas frecuentes
+
+**¿Necesito un complemento para Zwift?** No. Las dos aplicaciones usan la conexión Bluetooth del Mac. ZBike Gears no te pide tu cuenta de Zwift.
+
+**¿Por qué empieza en 0?** Es el índice más bajo observado. Activa Start at 1 (+1) para cambiar únicamente la numeración visible.
+
+**¿Funciona con otros simuladores?** Solo se ha probado con Zwift. La bici debe estar conectada directamente al Mac y enviar paquetes compatibles.
+
+**¿Modifica la resistencia?** No. La app solo se suscribe a las notificaciones de marcha.
 
 ## Solución de problemas
 
@@ -118,7 +147,7 @@ sh build.sh
 open "dist/ZBike Gears.app"
 ```
 
-El script compila para la arquitectura del Mac que lo ejecuta. Para colocar el panel sin acceder a Bluetooth, cierra la aplicación y abre la vista previa desde la carpeta del proyecto.
+El script compila para ambas arquitecturas. Para colocar el panel sin acceder a Bluetooth, cierra la aplicación y abre la vista previa desde la carpeta del proyecto.
 
 ```sh
 open "dist/ZBike Gears.app" --args --preview
@@ -131,3 +160,5 @@ Consulta la [guía de pruebas y empaquetado en inglés](docs/development.md) par
 Al [comunicar una incidencia](https://github.com/Oscar-Abad-Folgueira/zbike-gears/issues), indica la versión de macOS, el firmware de la bici, el modo de entrenamiento, el tipo de conexión y el estado que muestra ZB. Elimina los datos de cuenta y los identificadores de dispositivos de las imágenes. Mantén privadas las capturas de tráfico Bluetooth.
 
 [Licencia MIT](LICENSE). Proyecto independiente de Oscar Abad Folgueira, sin afiliación con Zycle ni Zwift.
+
+[Cómo colaborar](CONTRIBUTING.md) · [Historial de cambios](CHANGELOG.md) (en inglés)
