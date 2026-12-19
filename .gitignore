@@ -1,0 +1,45 @@
+# macOS and local editor state
+.DS_Store
+._*
+.AppleDouble
+.vscode/
+.idea/
+*.swp
+
+# Swift, Xcode and distribution output
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcarchive/
+*.dSYM/
+*.app/
+*.zip
+*.dmg
+*.pkg
+dist/
+build/
+
+# Local ride data and diagnostics
+captures/
+*.jsonl
+*.log
+*.fit
+*.gpx
+*.tcx
+*.sqlite*
+*.crash
+*.ips
+
+# Environment, signing material and keys
+.env
+.env.*
+*.mobileprovision
+*.provisionprofile
+*.p12
+*.p8
+*.pem
+*.key
+*.cer
+*.keychain*
