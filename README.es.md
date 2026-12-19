@@ -4,7 +4,11 @@
 
 **Indicador flotante de marchas para la Zycle ZBike 2.0 en macOS.**
 
-Consulta la marcha mientras pedaleas en Zwift. Al subir de marcha aparece un triángulo verde ▲ y al bajar, uno naranja ▼. Ambos desaparecen a los dos segundos. Arrastra el panel junto a los datos de la ruta y bloquea su posición para que los clics pasen a Zwift.
+## ¿Para qué sirve?
+
+Creé ZBike Gears para saber en qué marcha iba sin salir de la ruta de Zwift ni contar las pulsaciones de los botones. La aplicación lee la marcha directamente de la bicicleta por Bluetooth y la muestra en un pequeño panel sobre Zwift. Sigues cambiando con los botones originales del manillar y Zwift mantiene el control de la resistencia.
+
+Al subir de marcha aparece un triángulo verde ▲ y al bajar, uno naranja ▼. Ambos desaparecen a los dos segundos. Arrastra el panel junto a los datos de la ruta y bloquea su posición para que los clics pasen a Zwift.
 
 | Subida | Bajada | Solo número ▲ | Solo número ▼ |
 |:---:|:---:|:---:|:---:|
@@ -12,10 +16,16 @@ Consulta la marcha mientras pedaleas en Zwift. Al subir de marcha aparece un tri
 
 Las imágenes muestran el panel de la aplicación con lecturas reales de la bicicleta. El modo de solo número tiene el fondo transparente.
 
+## Dónde lo he probado
+
+He probado ZBike Gears en una **ruta libre de Zwift** con mi **Zycle ZBike 2.0** (firmware 4.01), conectada directamente por Bluetooth LE a mi **MacBook Pro con chip M1 Pro y macOS 15.6.1**. Ejecuté Zwift y ZBike Gears en el mismo Mac.
+
+Para comprobar la lectura por Bluetooth, subí tres marchas de una en una, volví a bajarlas y repetí la secuencia. Los 12 cambios coincidieron con los valores registrados y Zwift siguió mostrando la potencia y la cadencia. Entre todas las pruebas verifiqué los índices del 0 al 4. Me queda por comprobar el rango completo de marchas y el funcionamiento con otros simuladores.
+
 ## Antes de instalar
 
-- **Mac con macOS 13 o posterior.** El ZIP requiere un Mac con chip de Apple de la serie M. La versión se ha probado en macOS 15.6.1.
-- **Zycle ZBike 2.0** con el nombre Bluetooth `ZycleBike2`. Las pruebas se realizaron con el firmware 4.01 en una ruta libre de Zwift.
+- **Mac con macOS 13 o posterior.** El ZIP requiere un Mac con chip de Apple de la serie M.
+- **Zycle ZBike 2.0** con el nombre Bluetooth `ZycleBike2`.
 - **Conexión Bluetooth LE directa** entre la bicicleta y el mismo Mac que ejecuta Zwift.
 
 Queda por comprobar el funcionamiento con otros modelos, versiones de firmware, modos de entrenamiento, simuladores y conexiones mediante móvil o ANT+. Si el panel desaparece a pantalla completa, prueba Zwift en una ventana.

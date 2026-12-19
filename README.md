@@ -4,7 +4,11 @@
 
 **A floating gear indicator for the Zycle ZBike 2.0 on macOS.**
 
-See your current gear while riding in Zwift. A mint ▲ appears when you shift up and an orange ▼ when you shift down. Each arrow disappears after two seconds. Drag the panel beside your ride metrics, then lock it so clicks reach the app underneath.
+## What does it do?
+
+I built ZBike Gears so I could see which gear I was in without leaving my Zwift ride or counting button presses. The app reads the gear directly from the bike over Bluetooth and displays it in a small panel over Zwift. You keep shifting with the original handlebar buttons, and Zwift keeps controlling resistance.
+
+A mint ▲ appears when you shift up and an orange ▼ when you shift down. Each arrow disappears after two seconds. Drag the panel beside your ride metrics, then lock it so clicks reach the app underneath.
 
 | Shift up | Shift down | Number only ▲ | Number only ▼ |
 |:---:|:---:|:---:|:---:|
@@ -12,10 +16,16 @@ See your current gear while riding in Zwift. A mint ▲ appears when you shift u
 
 These images show the actual overlay rendered from recorded bike readings. The number-only view has a transparent background.
 
+## Where I tested it
+
+I tested ZBike Gears on a **Zwift free ride** using my **Zycle ZBike 2.0** (firmware 4.01) connected directly over Bluetooth LE to my **MacBook Pro with an M1 Pro chip and macOS 15.6.1**. I ran Zwift and ZBike Gears on the same Mac.
+
+To check the Bluetooth readings, I shifted up three times and back down three times, then repeated the sequence. All 12 shifts matched the recorded values, and Zwift continued to show power and cadence. I verified indices 0 through 4 across my tests. I haven't checked the full gear range or tested other cycling apps.
+
 ## Before you install
 
-- **Mac** running macOS 13 or later. The downloadable build targets Apple silicon. Tested locally on macOS 15.6.1.
-- **Zycle ZBike 2.0** with the Bluetooth name `ZycleBike2`. Tested with firmware 4.01 in a Zwift free ride.
+- **Mac** running macOS 13 or later. The downloadable build targets Apple silicon.
+- **Zycle ZBike 2.0** with the Bluetooth name `ZycleBike2`.
 - **Direct Bluetooth LE connection** from the bike to the same Mac. Pairing through a phone or ANT+ is outside the tested setup.
 
 Other bike models, firmware versions, training modes and cycling apps are unverified. Full-screen behavior can vary. Try windowed mode if the panel is hidden.
