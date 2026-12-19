@@ -1,5 +1,7 @@
 # ZBike Gears
 
+**English** · [Español](README.es.md)
+
 **A floating gear indicator for the Zycle ZBike 2.0 on macOS.**
 
 See your current gear while riding in Zwift. A mint ▲ appears when you shift up and an orange ▼ when you shift down. Each arrow disappears after two seconds. Drag the panel beside your ride metrics, then lock it so clicks reach the app underneath.
@@ -20,13 +22,41 @@ Other bike models, firmware versions, training modes and cycling apps are unveri
 
 ## Install
 
-1. Open [Releases](https://github.com/Oscar-Abad-Folgueira/zbike-gears/releases) and download the **macOS-arm64.zip** asset when available. If there is no published build, use [Build from source](#build-from-source).
-2. Unzip the file and drag **ZBike Gears.app** to **Applications**.
-3. Connect the bike to Zwift on your Mac, start a free ride and pedal.
-4. Open **ZBike Gears** and allow Bluetooth access. Look for **ZB** in the menu bar and a floating panel near the lower left. The app has no Dock icon.
-5. Shift up once, wait a few seconds and shift back. Check that the number returns to its starting value and Zwift continues to receive ride data.
+1. Check **Apple menu → About This Mac**. The prebuilt ZIP requires an Apple M-series chip. On an Intel Mac, you can try [building from source](#build-from-source). Intel builds are untested.
+2. In [Releases](https://github.com/Oscar-Abad-Folgueira/zbike-gears/releases), look for the file ending in `-macOS-arm64.zip` under **Assets**. The **Source code** downloads require compilation. If no build is published yet, follow [Build from source](#build-from-source).
+3. Double-click the ZIP in Finder and drag **ZBike Gears.app** to **Applications**.
 
-The build is signed locally and has no Apple notarization. If macOS blocks it, review [Apple’s guidance for opening apps](https://support.apple.com/en-us/102445) or build it yourself. Keep system security protections enabled.
+<details>
+<summary>Optional ZIP integrity check</summary>
+
+Download the matching `.zip.sha256` file from the same release. With both files in Downloads, run this in Terminal for version 0.1.1. Adjust the version for other releases.
+
+```sh
+cd ~/Downloads
+shasum -a 256 -c ZBike-Gears-0.1.1-macOS-arm64.zip.sha256
+```
+
+Look for `OK`. If verification fails, discard the download and check the release before trying again. A matching checksum confirms that the ZIP matches the supplied digest. It does not verify the developer’s identity.
+
+</details>
+
+### First launch
+
+Open **ZBike Gears** from Applications. The app is signed locally (ad hoc), without an Apple Developer ID or Apple notarization. macOS may block the first launch.
+
+If the warning says macOS cannot verify the developer or check the app for malicious software, proceed only if you trust the source and are confident the app has not been altered.
+
+1. Dismiss the warning after attempting to open the app.
+2. Go to **System Settings → Privacy & Security**. Scroll to **Security** and find **ZBike Gears**.
+3. If **Open Anyway** is available for this app, click it, authenticate if prompted and confirm **Open**. This creates an exception for this app only.
+
+If macOS reports damage or malware, stop. Keep system protections enabled. See [Apple’s instructions](https://support.apple.com/en-us/102445) for details.
+
+### First ride
+
+1. Allow Bluetooth access when prompted. Look for **ZB** in the menu bar and a floating panel near the lower left. The app has no Dock icon.
+2. Connect the bike directly to Zwift on your Mac via Bluetooth. Start a free ride and pedal. The app looks for the connected bike automatically.
+3. Shift up once, wait a few seconds and shift back. Check that the number returns to its starting value and Zwift continues to receive ride data.
 
 **If Zwift loses the bike or resistance changes unexpectedly, choose ZB → Quit ZBike Gears immediately.** Hiding the panel leaves Bluetooth active.
 
